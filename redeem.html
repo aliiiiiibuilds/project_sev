@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redeem - Robert Morse Empire</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-body">
+  <div class="bg-overlay"></div>
+
+  <div class="page-wrapper">
+    <div class="glass-card page-panel">
+      <div class="page-head">
+        <div>
+          <h1>Redeem Request</h1>
+          <p>Submit a redeem request for your winnings.</p>
+        </div>
+        <a class="back-link" href="dashboard.html">
+          <button class="secondary-btn" type="button">Back to Dashboard</button>
+        </a>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-card">
+          <h3>Redeem Form</h3>
+
+          <label>Username</label>
+          <input id="redUsername" type="text" placeholder="Your username" />
+
+          <label>Game</label>
+          <select id="redGame">
+            <option>Juwa</option>
+            <option>FireKirin</option>
+            <option>Orion Stars</option>
+            <option>GameVault</option>
+          </select>
+
+          <label>Redeem Amount</label>
+          <input id="redAmount" type="number" placeholder="Enter redeem amount" />
+
+          <label>Payment Method</label>
+          <input id="redMethod" type="text" placeholder="Example: Cash App, Chime, Venmo" />
+
+          <label>Note</label>
+          <textarea id="redNote" placeholder="Write extra details"></textarea>
+
+          <button class="primary-btn" id="redSubmitBtn" type="button">Submit Redeem Request</button>
+        </div>
+
+        <div class="info-card">
+          <h3>Redeem Info</h3>
+          <div class="info-list">
+            <div class="info-item">Agent approval may be required before redeem processing.</div>
+            <div class="info-item">Make sure your payment details are correct.</div>
+            <div class="info-item">This is a styled demo redeem page.</div>
+          </div>
+
+          <div style="height:16px;"></div>
+
+          <div class="table-like">
+            <div class="table-row"><span>Status</span><span>Pending Agent Review</span></div>
+            <div class="table-row"><span>Player Support</span><span>Use Live Chat for updates</span></div>
+          </div>
+
+          <p class="footer-note" id="redMessage"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stored = localStorage.getItem("rme_user");
+    if (!stored) {
+      window.location.href = "index.html";
+    } else {
+      const user = JSON.parse(stored);
+      document.getElementById("redUsername").value = user.username;
+    }
+
+    document.getElementById("redSubmitBtn").addEventListener("click", () => {
+      const msg = document.getElementById("redMessage");
+      msg.textContent = "Redeem request submitted successfully.";
+    });
+  </script>
+</body>
+</html>

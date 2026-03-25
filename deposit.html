@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deposit - Robert Morse Empire</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-body">
+  <div class="bg-overlay"></div>
+
+  <div class="page-wrapper">
+    <div class="glass-card page-panel">
+      <div class="page-head">
+        <div>
+          <h1>Deposit Request</h1>
+          <p>Submit a deposit request for your player account.</p>
+        </div>
+        <a class="back-link" href="dashboard.html">
+          <button class="secondary-btn" type="button">Back to Dashboard</button>
+        </a>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-card">
+          <h3>Deposit Form</h3>
+
+          <label>Username</label>
+          <input id="depUsername" type="text" placeholder="Your username" />
+
+          <label>Game</label>
+          <select id="depGame">
+            <option>Juwa</option>
+            <option>FireKirin</option>
+            <option>Orion Stars</option>
+            <option>GameVault</option>
+          </select>
+
+          <label>Amount</label>
+          <input id="depAmount" type="number" placeholder="Enter amount" />
+
+          <label>Note</label>
+          <textarea id="depNote" placeholder="Write extra details"></textarea>
+
+          <button class="primary-btn" id="depSubmitBtn" type="button">Submit Deposit Request</button>
+        </div>
+
+        <div class="info-card">
+          <h3>Deposit Info</h3>
+          <div class="info-list">
+            <div class="info-item">Choose the game wallet you want the deposit added to.</div>
+            <div class="info-item">Send payment confirmation to the agent through live chat.</div>
+            <div class="info-item">This page is styled and ready as a demo request page.</div>
+          </div>
+
+          <div style="height:16px;"></div>
+
+          <div class="table-like">
+            <div class="table-row"><span>Status</span><span>Pending Agent Review</span></div>
+            <div class="table-row"><span>Supported</span><span>Juwa / FireKirin / Orion Stars / GameVault</span></div>
+          </div>
+
+          <p class="footer-note" id="depMessage"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stored = localStorage.getItem("rme_user");
+    if (!stored) {
+      window.location.href = "index.html";
+    } else {
+      const user = JSON.parse(stored);
+      document.getElementById("depUsername").value = user.username;
+    }
+
+    document.getElementById("depSubmitBtn").addEventListener("click", () => {
+      const msg = document.getElementById("depMessage");
+      msg.textContent = "Deposit request submitted successfully.";
+    });
+  </script>
+</body>
+</html>

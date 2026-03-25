@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Chat - Robert Morse Empire</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-body">
+  <div class="bg-overlay"></div>
+
+  <div class="page-wrapper">
+    <div class="glass-card page-panel">
+      <div class="page-head">
+        <div>
+          <h1>Live Chat</h1>
+          <p>Chat with an agent to unlock your account.</p>
+        </div>
+        <a class="back-link" href="dashboard.html">
+          <button class="secondary-btn" type="button">Back to Dashboard</button>
+        </a>
+      </div>
+
+      <div class="chat-layout">
+        <div class="chat-box">
+          <h3>Conversation</h3>
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-bubble agent">
+              Hello, welcome to Robert Morse Empire support.
+            </div>
+            <div class="chat-bubble agent">
+              Please send your username and let us know what you need help with.
+            </div>
+          </div>
+
+          <div class="chat-input-row">
+            <input id="chatInput" type="text" placeholder="Type your message..." />
+            <button class="primary-btn" id="sendChatBtn" type="button">Send</button>
+          </div>
+        </div>
+
+        <div class="chat-side">
+          <h3>Support Info</h3>
+          <div class="info-list">
+            <div class="info-item">Account unlock requests go through agent chat.</div>
+            <div class="info-item">Deposits and redeems can be submitted from their pages.</div>
+            <div class="info-item">This is a frontend demo chat interface.</div>
+          </div>
+
+          <div style="height:16px;"></div>
+
+          <h3>Quick Questions</h3>
+          <div class="quick-actions">
+            <button class="small-btn" type="button" onclick="fillQuick('Hi, I need my account opened.')">Open Account</button>
+            <button class="small-btn" type="button" onclick="fillQuick('I need deposit help.')">Deposit Help</button>
+            <button class="small-btn" type="button" onclick="fillQuick('I want to ask about promos.')">Promo Help</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stored = localStorage.getItem("rme_user");
+    if (!stored) {
+      window.location.href = "index.html";
+    }
+
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+    const sendChatBtn = document.getElementById("sendChatBtn");
+
+    function addBubble(text, type) {
+      const div = document.createElement("div");
+      div.className = `chat-bubble ${type}`;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function fillQuick(text) {
+      chatInput.value = text;
+      chatInput.focus();
+    }
+
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      addBubble(text, "user");
+      chatInput.value = "";
+
+      setTimeout(() => {
+        addBubble("Thanks. An agent will review your message shortly.", "agent");
+      }, 500);
+    }
+
+    sendChatBtn.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>

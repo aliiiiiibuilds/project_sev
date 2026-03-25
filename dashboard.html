@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player Dashboard - Robert Morse Empire</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-body">
+  <div class="bg-overlay"></div>
+
+  <div class="page-wrapper">
+    <header class="glass-card topbar">
+      <div class="brand-block">
+        <h2>Robert Morse Empire</h2>
+        <p>Player Lobby • Slots Access • Agent Support</p>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-pill" id="dashboardUser">User: Guest</div>
+        <div class="status-pill locked" id="dashboardStatus">Status: Locked</div>
+        <button class="small-btn" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="dashboard-grid">
+      <div class="left-col">
+        <div class="glass-card panel hero-panel">
+          <div class="hero-content">
+            <h1 class="hero-title">Welcome to the Empire</h1>
+            <p class="hero-text">
+              Access your player tools, request deposits, submit redeems,
+              check promotions, and chat with an agent to open your account.
+            </p>
+
+            <div class="game-tags">
+              <div class="game-tag">Juwa</div>
+              <div class="game-tag">FireKirin</div>
+              <div class="game-tag">Orion Stars</div>
+              <div class="game-tag">GameVault</div>
+            </div>
+
+            <div style="height: 16px;"></div>
+
+            <div class="quick-actions">
+              <a class="quick-btn" href="livechat.html">Open Live Chat</a>
+              <a class="quick-btn" href="deposit.html">Deposit Request</a>
+              <a class="quick-btn" href="redeem.html">Redeem Request</a>
+              <a class="quick-btn" href="promo.html">View Promos</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card panel">
+          <h3>Account Notice</h3>
+          <div class="notice-box">
+            Account is locked, please chat with agent to open account.
+          </div>
+        </div>
+
+        <div class="glass-card panel">
+          <h3>Navigation</h3>
+          <div class="nav-grid">
+            <a class="nav-btn" href="livechat.html">💬 Live Chat</a>
+            <a class="nav-btn" href="deposit.html">💸 Deposit</a>
+            <a class="nav-btn" href="redeem.html">🏆 Redeem</a>
+            <a class="nav-btn" href="promo.html">🎁 Promo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="glass-card panel">
+          <h3>Wallet</h3>
+          <div class="balance-cards">
+            <div class="balance-card">
+              <span class="label">Credits</span>
+              <div class="value">0</div>
+            </div>
+            <div class="balance-card">
+              <span class="label">Pending</span>
+              <div class="value">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card panel">
+          <h3>Player Info</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <strong>Supported Platforms</strong>
+              Juwa, FireKirin, Orion Stars, GameVault
+            </div>
+            <div class="feature-item">
+              <strong>Support Access</strong>
+              Use live chat to contact an agent.
+            </div>
+            <div class="feature-item">
+              <strong>Requests</strong>
+              Deposit, redeem, and promo pages are ready.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
